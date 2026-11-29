@@ -40,7 +40,7 @@
 
     <meta name="theme-color" content="#0a0a0a">
 
-    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab and Synapse Reef WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames -->
+    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab and Synapse Reef WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -195,6 +195,27 @@
           "operatingSystem": "Windows",
           "description": "Network monitor and intrusion detection for a Windows PC: packet capture with process attribution, TLS SNI and JA3/JA4 fingerprints, machine-learning anomaly detection on a learned baseline, beaconing detection, detectors for scans, brute force, DNS tunneling, ARP spoofing and exfiltration, threat lists matched locally, a browser dashboard and PCAP evidence. Needs Npcap.",
           "keywords": "intrusion detection, IDS, network monitor, packet capture, JA4, beaconing, anomaly detection, threat intelligence, Windows, open source",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": {
+            "@type": "Person",
+            "name": "James Cupps"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Driftwatch",
+          "url": "https://jamesccupps.github.io/Driftwatch/",
+          "codeRepository": "https://github.com/jamesccupps/Driftwatch",
+          "downloadUrl": "https://github.com/jamesccupps/Driftwatch/releases/latest",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+          "description": "Audit of AI coding agent work: reads git history, Claude Code session logs and a claude.ai chat export, and flags rules an agent made up for itself, data or preferences dropped on policy grounds, instructions overridden, test claims after failing runs and weakened tests. Lists every refusal and safety flag. Runs locally; nothing is uploaded.",
+          "keywords": "AI agents, Claude, Claude Code, coding agents, audit, code review, transparency, AI safety, git, open source",
           "license": "https://opensource.org/licenses/MIT",
           "author": {
             "@type": "Person",
@@ -1047,6 +1068,11 @@
                     <a class="name-link" href="https://jamesccupps.github.io/NetSentinel/" target="_blank" rel="noopener">NetSentinel</a>
                     <span class="desc">Network monitor + IDS with ML anomaly detection &mdash; <a class="doc-link" href="https://github.com/jamesccupps/NetSentinel/releases/latest" target="_blank" rel="noopener">download</a></span>
                 </div>
+                <div class="project-row multilink">
+                    <span class="tag">[AI]</span>
+                    <a class="name-link" href="https://jamesccupps.github.io/Driftwatch/" target="_blank" rel="noopener">Driftwatch</a>
+                    <span class="desc">What did your AI agent change without saying? &mdash; <a class="doc-link" href="https://github.com/jamesccupps/Driftwatch/releases/latest" target="_blank" rel="noopener">download</a></span>
+                </div>
                 <a class="project-row" href="https://github.com/jamesccupps/CTP500-Print-Server" target="_blank" rel="noopener">
                     <span class="tag">[HW]</span>
                     <span class="name">CTP500 Print Server</span>
@@ -1073,11 +1099,11 @@
                     <span class="desc">Tunnel runner: eight walls, turn, jump, flip &mdash; <a class="doc-link" href="https://github.com/jamesccupps/EightFold" target="_blank" rel="noopener">source</a></span>
                 </div>
             </div>
-            <div class="dim">       <span id="project-count">24</span> project(s) &mdash;  Type HELP for commands</div>
+            <div class="dim">       <span id="project-count">25</span> project(s) &mdash;  Type HELP for commands</div>
             <br>
             <div class="install-cmd"><span class="prompt-path amber">C:\CUPPS</span><span class="prompt">&gt;</span> <span class="glow">scoop bucket add jamesccupps https://github.com/jamesccupps/scoop-bucket</span></div>
             <div class="install-cmd"><span class="prompt-path amber">C:\CUPPS</span><span class="prompt">&gt;</span> <span class="glow">scoop install jamesccupps/pingerplot</span></div>
-            <div class="dim install-cmd">       Windows apps install from the command line with <a class="link" href="https://scoop.sh" target="_blank" rel="noopener">Scoop</a>: slate, pingerplot, protectpanes, unifistockwatcher, hvac-network-scanner, netsentinel, noteforge &mdash; <a class="link" href="https://github.com/jamesccupps/scoop-bucket" target="_blank" rel="noopener">bucket</a>. Type SCOOP for the list.</div>
+            <div class="dim install-cmd">       Windows apps install from the command line with <a class="link" href="https://scoop.sh" target="_blank" rel="noopener">Scoop</a>: slate, pingerplot, protectpanes, unifistockwatcher, hvac-network-scanner, netsentinel, noteforge, driftwatch &mdash; <a class="link" href="https://github.com/jamesccupps/scoop-bucket" target="_blank" rel="noopener">bucket</a>. Type SCOOP for the list.</div>
         </div>
 
         <hr class="sep">
@@ -1203,7 +1229,8 @@
   unifistockwatcher      Ubiquiti Store restock alerts
   hvac-network-scanner   Multi-protocol BAS network scanner
   netsentinel            Network monitor + IDS (needs Npcap)
-  noteforge              Encrypted offline notes</span>`,
+  noteforge              Encrypted offline notes
+  driftwatch             What did your AI agent change without saying?</span>`,
         clear: () => { output.innerHTML = ''; return null; },
         cls: () => { output.innerHTML = ''; return null; },
         ver: () => `<span class="amber">CUPPS-DOS v6.22</span>\nShell: COMMAND.COM\nUptime: ${getUptime()}`,
