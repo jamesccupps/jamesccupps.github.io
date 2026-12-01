@@ -29,6 +29,11 @@ keeps it current.
   replacing it with one new commit every 15 minutes or so. Edit the page in LocalCast (`publish.py`, `web/`),
   not there. Its sitemap date comes from that branch (`SOURCES` takes a branch). Describe it without a city,
   building or site name; the page names the site James chose to show.
+- Visit counts: every page of the site, these folders and the other repositories' pages alike, ends with the
+  Cloudflare Web Analytics beacon (one token for all of `jamesccupps.github.io`; the dashboard splits it by path).
+  A new page gets the same snippet just before `</body>`. A page with a Content-Security-Policy needs
+  `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src`.
+  `/weather/` doesn't have it yet: LocalCast writes that page, so it goes in there.
 - `404.html` (`noindex`), `og.png` (the hub's social image), `favicon.ico`, `fonts/` (with its OFL license),
   `robots.txt`, `sitemap.xml`.
 - `6f4669f95049414a71045ac20c1d6046.txt`: the IndexNow key. Public by design; it must stay at the root.
