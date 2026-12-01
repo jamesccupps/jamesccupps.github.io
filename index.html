@@ -16,7 +16,7 @@
     <!-- SEO -->
     <meta name="description" content="James Cupps builds open-source Windows and Android apps and tools for HVAC and building automation, network security, machine learning and home automation.">
     <meta name="author" content="James Cupps">
-    <meta name="keywords" content="James Cupps, Slate, Slate text editor, NoteForge, encrypted notes app, large file editor, Notepad replacement, Protect Panes, UniFi Protect viewer, UniFi Stock Watcher, Ubiquiti restock alert, Silhouette Maker, Cricut silhouette, AllCalc, HVAC calculator, field calculator, trade tools, BACnet, HVAC, wet-bulb calculator, psychrometrics, cooling tower, WBGT, Airflow Lab, building physics simulator, network security, machine learning, Python, Kotlin, Android, Electron, home automation, Pocket Maine, Eightfold, browser games, open source">
+    <meta name="keywords" content="James Cupps, Slate, Slate text editor, NoteForge, encrypted notes app, large file editor, Notepad replacement, Protect Panes, UniFi Protect viewer, UniFi Stock Watcher, Ubiquiti restock alert, Silhouette Maker, Cricut silhouette, AllCalc, HVAC calculator, field calculator, trade tools, BACnet, HVAC, wet-bulb calculator, psychrometrics, cooling tower, WBGT, Airflow Lab, building physics simulator, LocalCast, hyperlocal weather forecast, network security, machine learning, Python, Kotlin, Android, Electron, home automation, Pocket Maine, Eightfold, browser games, open source">
     <link rel="canonical" href="https://jamesccupps.github.io/">
 
     <!-- Open Graph (Facebook, LinkedIn, Discord, Slack) -->
@@ -40,7 +40,7 @@
 
     <meta name="theme-color" content="#0a0a0a">
 
-    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab and Synapse Reef WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames -->
+    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab, Synapse Reef and LocalCast WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -391,6 +391,26 @@
             "name": "James Cupps"
           },
           "isBasedOn": "https://github.com/jamesccupps/Reef",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "LocalCast",
+          "alternateName": "LocalCast hyperlocal weather forecast",
+          "url": "https://jamesccupps.github.io/weather/",
+          "applicationCategory": "WeatherApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires JavaScript",
+          "description": "A hyperlocal weather forecast from one Tempest weather station: it learns where the big weather models go wrong at that spot, corrects them, and shows its own numbers only where they have proven better, checked against the station every hour.",
+          "keywords": "weather forecast, hyperlocal weather, Tempest weather station, machine learning, forecast bias correction, weather models",
+          "author": {
+            "@type": "Person",
+            "name": "James Cupps"
+          },
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -1018,6 +1038,11 @@
                     <a class="name-link" href="https://jamesccupps.github.io/HVACTrend/" target="_blank" rel="noopener">HVACTrend</a>
                     <span class="desc">Read-only BACnet trend logger, viewer + alarms &mdash; <a class="doc-link" href="https://github.com/jamesccupps/HVACTrend/releases/latest" target="_blank" rel="noopener">download</a></span>
                 </div>
+                <a class="project-row" href="https://jamesccupps.github.io/weather/" target="_blank" rel="noopener">
+                    <span class="tag">[WX]</span>
+                    <span class="name">LocalCast</span>
+                    <span class="desc">Hyperlocal forecast that learns from one weather station</span>
+                </a>
                 <div class="project-row multilink">
                     <span class="tag">[APP]</span>
                     <a class="name-link" href="https://jamesccupps.github.io/NoteForge/" target="_blank" rel="noopener">NoteForge</a>

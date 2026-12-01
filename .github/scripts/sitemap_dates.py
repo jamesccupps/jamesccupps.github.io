@@ -28,8 +28,9 @@ HUB = "jamesccupps.github.io"
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SITEMAP = os.path.join(ROOT, "sitemap.xml")
 
-# Where a page's source lives, as (repository, path). A path ending in "/" is a
-# folder, so a change to anything in it (screenshots included) counts.
+# Where a page's source lives, as (repository, path) or (repository, path, branch). A
+# path ending in "/" is a folder, so a change to anything in it (screenshots included)
+# counts. Without a branch, the repository's default branch.
 # Pages not listed are found by the rules in sources().
 SOURCES = {
     "": [(HUB, "index.html")],
@@ -38,6 +39,9 @@ SOURCES = {
     "Airflow-Lab/app/": [("Airflow-Lab", "js/")],     # the app itself, published under app/ by its Pages workflow
     "Reef/": [("Reef", "index.html")],
     "Reef/paper/": [("Reef", "paper/index.html")],
+    # the LocalCast forecast: LocalCast (a private repository) replaces the weather repository's
+    # gh-pages with one new commit every 15 minutes or so, so this date is the latest forecast
+    "weather/": [("weather", "index.html", "gh-pages")],
 }
 
 
@@ -63,9 +67,10 @@ def api(path):
         return json.load(r)
 
 
-def last_change(repo, path):
-    """The UTC day of the newest commit touching path in repo, or None if none does."""
-    q = urllib.parse.urlencode({"path": path.rstrip("/"), "per_page": 1})
+def last_change(repo, path, branch=None):
+    """The UTC day of the newest commit touching path in repo (on branch, or the default
+    branch), or None if none does."""
+    q = urllib.parse.urlencode({"path": path.rstrip("/"), "per_page": 1, **({"sha": branch} if branch else {})})
     commits = api(f"repos/{OWNER}/{repo}/commits?{q}")
     return commits[0]["commit"]["committer"]["date"][:10] if commits else None
 
@@ -82,7 +87,7 @@ def main():
             return m.group(0)
         rel = url[len(SITE):]
         try:
-            day = next((d for d in (last_change(r, p) for r, p in sources(rel)) if d), None)
+            day = next((d for d in (last_change(*src) for src in sources(rel)) if d), None)
         except (urllib.error.URLError, KeyError, ValueError) as e:
             print(f"::warning title=sitemap dates::{url}: {e}")
             warnings += 1
