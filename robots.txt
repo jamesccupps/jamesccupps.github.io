@@ -15,3 +15,5 @@ Disallow: /*.md$
 Disallow: /Slate/apt/
 
 Sitemap: https://jamesccupps.github.io/sitemap.xml
+# The blog (the blog repository's site at /blog/) keeps its own sitemap, with every post in it.
+Sitemap: https://jamesccupps.github.io/blog/sitemap.xml

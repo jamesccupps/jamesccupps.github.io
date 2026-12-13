@@ -40,7 +40,7 @@
 
     <meta name="theme-color" content="#0a0a0a">
 
-    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, ScopeLab, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab, Synapse Reef and LocalCast WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames -->
+    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, ScopeLab, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab, Synapse Reef and LocalCast WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames + the CUPPS.LOG Blog -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -581,6 +581,17 @@
             "Siemens APOGEE",
             "Network Protocols"
           ]
+        },
+        {
+          "@type": "Blog",
+          "name": "CUPPS.LOG",
+          "url": "https://jamesccupps.github.io/blog/",
+          "description": "Posts by James Cupps on building automation, HVAC, networks, security research, home automation, and open-source tools.",
+          "inLanguage": "en-US",
+          "author": {
+            "@type": "Person",
+            "name": "James Cupps"
+          }
         }
       ]
     }
@@ -1000,6 +1011,20 @@
 
         <hr class="sep">
 
+        <!-- BLOG: CUPPS.LOG, published from the blog repository at /blog/. The script below swaps in the newest
+             posts from /blog/feed.xml; this list is what search engines and no-script visitors see. -->
+        <div class="section" id="sec-blog">
+            <h2 class="sr-only">Blog</h2>
+            <div><span class="prompt-path amber">C:\CUPPS</span><span class="prompt">&gt;</span> <span class="glow">type BLOG.LOG</span></div>
+            <br>
+            <div><a class="link" href="blog/">CUPPS.LOG</a> <span class="dim">&mdash; the blog: write-ups on building automation, HVAC, networks and security research.</span></div>
+            <div id="blog-latest">
+                <div><span class="dim">2026-12-12</span>&nbsp; <a class="link" href="blog/97-experiments-68-bugs-zero-breakthroughs/">97 Experiments, 68 Bugs, Zero Breakthroughs</a></div>
+            </div>
+        </div>
+
+        <hr class="sep">
+
         <!-- PROJECTS -->
         <div class="section" id="sec-projects">
             <h2 class="sr-only">Projects</h2>
@@ -1236,6 +1261,38 @@
     const pcEl = document.getElementById('project-count');
     if (pcEl) pcEl.textContent = projectCount;
 
+    // ── Blog: the three newest posts, read from the blog's Atom feed (same site, so no CORS). On any
+    // failure the list written in the HTML stays. Text goes in with textContent, never as HTML.
+    const blogList = document.getElementById('blog-latest');
+    if (blogList && window.fetch && window.DOMParser) {
+        fetch('/blog/feed.xml')
+            .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
+            .then(xml => {
+                const feed = new DOMParser().parseFromString(xml, 'application/xml');
+                const first = (el, tag) => el.getElementsByTagName(tag)[0];
+                const rows = Array.from(feed.getElementsByTagName('entry')).slice(0, 3).map(entry => {
+                    const title = first(entry, 'title');
+                    const link = first(entry, 'link');
+                    const published = first(entry, 'published');
+                    if (!title || !link) return null;
+                    // jekyll-feed's titles are type="html": decode their entities once.
+                    const text = new DOMParser().parseFromString(title.textContent, 'text/html').documentElement.textContent;
+                    const row = document.createElement('div');
+                    const date = document.createElement('span');
+                    date.className = 'dim';
+                    date.textContent = published ? published.textContent.slice(0, 10) : '';
+                    const a = document.createElement('a');
+                    a.className = 'link';
+                    a.href = link.getAttribute('href');
+                    a.textContent = text.trim();
+                    row.append(date, '  ', a);
+                    return row;
+                }).filter(Boolean);
+                if (rows.length) blogList.replaceChildren(...rows);
+            })
+            .catch(() => {});
+    }
+
     // Focus input on load WITHOUT scrolling.
     function focusInputNoScroll() {
         try { input.focus({ preventScroll: true }); }
@@ -1254,6 +1311,7 @@
 <div><span class="cmd">PROJECTS</span><span>Jump to projects</span></div>
 <div><span class="cmd">CONTACT</span><span>Jump to contact info</span></div>
 <div><span class="cmd">GITHUB</span><span>Open GitHub profile</span></div>
+<div><span class="cmd">BLOG</span><span>Open the blog, CUPPS.LOG</span></div>
 <div><span class="cmd">SPEC</span><span>Open the APOGEE P2 protocol reference</span></div>
 <div><span class="cmd">SCOOP</span><span>Install my Windows apps with Scoop</span></div>
 <div><span class="cmd">CLEAR / CLS</span><span>Clear command output</span></div>
@@ -1265,6 +1323,10 @@
         projects: () => { scrollTo('sec-projects'); return '<span class="dim">Jumping to PROJECTS...</span>'; },
         contact: () => { scrollTo('sec-contact'); return '<span class="dim">Jumping to CONTACT...</span>'; },
         github: () => { window.open('https://github.com/jamesccupps', '_blank', 'noopener'); return '<span class="dim">Opening GitHub...</span>'; },
+        blog: () => {
+            setTimeout(() => { location.href = 'blog/'; }, 300);
+            return '<span class="dim">Opening CUPPS.LOG...</span>';
+        },
         spec: () => {
             setTimeout(() => { location.href = 'p2/'; }, 300);
             return '<span class="dim">Opening APOGEE P2 protocol reference...</span>';
@@ -1291,7 +1353,7 @@
             startMatrix();
             return '<span class="cyan">Entering the Matrix...</span>';
         },
-        dir: () => `<span class="dim"> Volume in drive C is CUPPS_REPOS\n Directory of C:\\CUPPS\n\n ABOUT    TXT\n PROJECTS DIR  ${projectCount} project(s)\n CONTACT  TXT\n\n        3 item(s)</span>`,
+        dir: () => `<span class="dim"> Volume in drive C is CUPPS_REPOS\n Directory of C:\\CUPPS\n\n ABOUT    TXT\n BLOG     LOG\n PROJECTS DIR  ${projectCount} project(s)\n CONTACT  TXT\n\n        4 item(s)</span>`,
     };
 
     const bootTime = Date.now();

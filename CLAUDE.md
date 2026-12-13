@@ -29,6 +29,11 @@ keeps it current.
   replacing it with one new commit every 15 minutes or so. Edit the page in LocalCast (`publish.py`, `web/`),
   not there. Its sitemap date comes from that branch (`SOURCES` takes a branch). Describe it without a city,
   building or site name; the page names the site James chose to show.
+- `/blog/` (Dec 12): CUPPS.LOG, James's blog, published from the `blog` repository (Jekyll; its own CLAUDE.md
+  has the details, and its posts go up only with James's OK). The hub links it in a BLOG section (after ABOUT;
+  the script swaps in the three newest posts from `/blog/feed.xml`, the HTML list is the no-script fallback) and
+  a `BLOG` command. Posts are listed in the blog's own `/blog/sitemap.xml`, which `robots.txt` names; this
+  sitemap has only `/blog/` (date from the blog's `_posts/`, through `SOURCES`). The blog pings IndexNow itself.
 - Visit counts: every page of the site, these folders and the other repositories' pages alike, ends with the
   Cloudflare Web Analytics beacon (one token for all of `jamesccupps.github.io`; the dashboard splits it by path).
   A new page gets the same snippet just before `</body>`. A page with a Content-Security-Policy needs
@@ -46,7 +51,7 @@ keeps it current.
 - Every page keeps: a `<title>` of 60 characters or less, a meta description of 160 or less, a canonical link,
   `og:*` tags with an image, and JSON-LD. James is described as a facilities director: no employer, city or state.
   `/EightFold/` has only a `<title>` so far (Nov 23); the rest of that list is to add in its own repository.
-- `sitemap.xml` lists every page of the site, including the pages other repositories publish (31 addresses on
+- `sitemap.xml` lists every page of the site (blog posts aside: `/blog/sitemap.xml` has those), including the pages other repositories publish (31 addresses on
   Dec 1, with `/weather/`). Add a new page there when it goes up. `robots.txt` points to it and keeps raw `.md` files and Slate's apt
   repository out of search.
 - `<lastmod>` dates are kept by `.github/workflows/sitemap-dates.yml`, daily at 10:37 UTC (GitHub sometimes starts

@@ -42,6 +42,8 @@ SOURCES = {
     # the LocalCast forecast: LocalCast (a private repository) replaces the weather repository's
     # gh-pages with one new commit every 15 minutes or so, so this date is the latest forecast
     "weather/": [("weather", "index.html", "gh-pages")],
+    # the blog's front page lists the posts, so its date is the newest change to a post
+    "blog/": [("blog", "_posts/")],
 }
 
 
