@@ -40,7 +40,7 @@
 
     <meta name="theme-color" content="#0a0a0a">
 
-    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, ScopeLab, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab, Synapse Reef and LocalCast WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames + the CUPPS.LOG Blog -->
+    <!-- Structured data: Person + AllCalc MobileApplication + PPCL Workbench, HVACTrend, Light Beam, Slate, Protect Panes, UniFi Stock Watcher, PingerPlot, NetSentinel, IDS-Pi, ScopeLab, Driftwatch, HW Blackbox, Silhouette Maker, HVAC Network Scanner and NoteForge SoftwareApplications + Wet-Bulb, cooling-tower simulator, Airflow Lab, Synapse Reef and LocalCast WebApplications + P2 TechArticle + the Hot Brook lakes ScholarlyArticle (Reef's paper) + Pocket Maine and Eightfold VideoGames + the CUPPS.LOG Blog -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -195,6 +195,27 @@
           "operatingSystem": "Windows",
           "description": "Network monitor and intrusion detection for a Windows PC: packet capture with process attribution, TLS SNI and JA3/JA4 fingerprints, machine-learning anomaly detection on a learned baseline, beaconing detection, detectors for scans, brute force, DNS tunneling, ARP spoofing and exfiltration, threat lists matched locally, a browser dashboard and PCAP evidence. Needs Npcap.",
           "keywords": "intrusion detection, IDS, network monitor, packet capture, JA4, beaconing, anomaly detection, threat intelligence, Windows, open source",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": {
+            "@type": "Person",
+            "name": "James Cupps"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "IDS-Pi",
+          "url": "https://jamesccupps.github.io/IDS-Pi/",
+          "codeRepository": "https://github.com/jamesccupps/IDS-Pi",
+          "downloadUrl": "https://github.com/jamesccupps/IDS-Pi/releases/latest",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": "Raspberry Pi OS (Debian 12 or 13), Raspberry Pi 5",
+          "description": "Home-network intrusion detection on one Raspberry Pi 5 on a switch mirror port: Suricata and Zeek, every packet kept, a learning model per device, a web console with plain-language explanations, and phone alerts through ntfy. Guided one-line install.",
+          "keywords": "intrusion detection, IDS, Raspberry Pi, Suricata, Zeek, packet capture, home network, network security monitoring, homelab, open source",
           "license": "https://opensource.org/licenses/MIT",
           "author": {
             "@type": "Person",
@@ -1140,6 +1161,11 @@
                     <span class="desc">Network monitor + IDS with ML anomaly detection &mdash; <a class="doc-link" href="https://github.com/jamesccupps/NetSentinel/releases/latest" target="_blank" rel="noopener">download</a></span>
                 </div>
                 <div class="project-row multilink">
+                    <span class="tag">[NET]</span>
+                    <a class="name-link" href="https://jamesccupps.github.io/IDS-Pi/" target="_blank" rel="noopener">IDS-Pi</a>
+                    <span class="desc">Home-network IDS on one Raspberry Pi 5 &mdash; <a class="doc-link" href="https://github.com/jamesccupps/IDS-Pi" target="_blank" rel="noopener">source</a></span>
+                </div>
+                <div class="project-row multilink">
                     <span class="tag">[AI]</span>
                     <a class="name-link" href="https://jamesccupps.github.io/ScopeLab/" target="_blank" rel="noopener">ScopeLab</a>
                     <span class="desc">AI security lab: Kali, Ghidra, only your targets &mdash; <a class="doc-link" href="https://github.com/jamesccupps/ScopeLab/releases/latest" target="_blank" rel="noopener">download</a></span>
@@ -1175,7 +1201,7 @@
                     <span class="desc">Tunnel runner: eight walls, turn, jump, flip &mdash; <a class="doc-link" href="https://github.com/jamesccupps/EightFold" target="_blank" rel="noopener">source</a></span>
                 </div>
             </div>
-            <div class="dim">       <span id="project-count">28</span> project(s) &mdash;  Type HELP for commands</div>
+            <div class="dim">       <span id="project-count">29</span> project(s) &mdash;  Type HELP for commands</div>
             <br>
             <div class="install-cmd"><span class="prompt-path amber">C:\CUPPS</span><span class="prompt">&gt;</span> <span class="glow">scoop bucket add jamesccupps https://github.com/jamesccupps/scoop-bucket</span></div>
             <div class="install-cmd"><span class="prompt-path amber">C:\CUPPS</span><span class="prompt">&gt;</span> <span class="glow">scoop install jamesccupps/pingerplot</span></div>
