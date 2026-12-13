@@ -41,6 +41,8 @@ keeps it current.
   `/weather/` doesn't have it yet: LocalCast writes that page, so it goes in there.
 - `404.html` (`noindex`), `og.png` (the hub's social image), `favicon.ico`, `fonts/` (with its OFL license),
   `robots.txt`, `sitemap.xml`.
+- `README.md` (Dec 13): what the repository holds, for people who land on it on GitHub. Keep it in step when folders
+  come or go. Like this file, it is published only as a plain `.md` file that `robots.txt` keeps out of search.
 - `6f4669f95049414a71045ac20c1d6046.txt`: the IndexNow key. Public by design; it must stay at the root.
 - Published from `main` by GitHub Pages with Jekyll, so nothing starting with `.` or `_` is published (`.github/`
   isn't, which is intended). This file is published as a plain file at `/CLAUDE.md`, like any file without
@@ -63,8 +65,10 @@ keeps it current.
 - `.github/workflows/indexnow.yml` runs after each Pages build and tells Bing (and the other IndexNow engines) the
   site changed. A failed ping is a warning, never a failed build.
 - The sitemap is submitted to Google Search Console and Bing Webmaster Tools (James's accounts, in his browser).
-  In Search Console it is submitted twice, as `/sitemap.xml` (Nov 16) and `/sitemap.xml?v=2` (Nov 23), because the
-  first sat at "Couldn't fetch" with no "Last read" date, meaning Google never read it. Same file either way.
+  Search Console lists `/sitemap.xml` (last submitted Dec 7) and `/blog/sitemap.xml` (Dec 13), both at "Couldn't
+  fetch" with no "Last read" date. Google does fetch the file (URL inspection's live test says it's available), so
+  that's the report lagging: resubmitting, or submitting it as `/sitemap.xml?v=2` (Nov 23), changed nothing. Bing has
+  both (the blog's since Dec 13) and reads the main one without errors.
 - `/UnifiStockWatcher/` has never been crawled by Google, despite weeks of indexing requests, while Protect Panes'
   page (same template, same launch day, same hub section) is indexed. `/UnifiStockWatcher/how-it-works/` (Nov 23)
   is the test: if Google crawls it, the front page's URL is stuck; if not, Google is skipping that site.
